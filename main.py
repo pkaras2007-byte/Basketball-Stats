@@ -6,5 +6,7 @@ df = stats.get_player_stats_single_season("traditional", 2025, "RS")
 columns = ["player.name", "player.team.name", "gamesPlayed",
            "pointsScored", "totalRebounds", "assists", "pir"]
 
-top10 = df[columns].sort_values("pointsScored", ascending=False).head(10)
-print(top10.to_string(index=False))
+def top_n(table, column, n):
+    return table.sort_values(column, ascending=False).head(n)[columns]
+
+print(top_n(df, "pir", 5))
