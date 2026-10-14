@@ -19,3 +19,5 @@ def top_n(table, column, n, cols_type):
 
 print(top_n(df, "pointsScored", 5, general_cols))
 print(top_n(df, "threePointersPercentage", 5, scoring_cols))
+
+df.to_csv("data/players_table.csv" , index=False)
