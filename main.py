@@ -1,5 +1,6 @@
 from euroleague_api.player_stats import PlayerStats
 import pandas as pd
+import matplotlib.pyplot as plt
 
 stats = PlayerStats("E")
 df = stats.get_player_stats_single_season("traditional", 2025, "RS")
@@ -32,4 +33,11 @@ def compare_player(table, pln1, pln2, cols_type):
     else:
         print("A player name does not exist in the data")
 
-compare_player(df, "VEZENKOV, SASHA", "NUNN, ", scoring_cols)
+top10 =  top_n(df, "pointsScored", 10, general_cols)
+
+plt.bar(top10["player.name"], top10["pointsScored"])
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.title("Top 10 avg scorings")
+plt.ylabel("Avg Points")
+plt.show()
