@@ -23,23 +23,20 @@ scoring_cols = id_cols + ["pointsScored", "twoPointersAttempted", "twoPointersPe
 def top_n(table, column, n, cols_type):
     return table.sort_values(column, ascending=False).head(n)[cols_type]
 
-# prints the cols_type stats of two players
+# returns the cols_type stats of two players
 def compare_player(table, pln1, pln2, cols_type):
     if pln1 in (table["player.name"].values) and pln2 in (table["player.name"].values):
         row1 = table[table["player.name"] == pln1][cols_type]
         row2 = table[table["player.name"] == pln2][cols_type]
         compared = pd.concat([row1,row2]).set_index( "player.name").T
-        print(compared)
+        return compared # A table with players as cols and the stats as rows
     else:
         print("A player name does not exist in the data")
 
-row1 = df[df["player.name"] == "FOURNIER, EVAN"][general_cols]
-row2 = df[df["player.name"] == "MONTERO, JEAN"][general_cols]
-compared = pd.concat([row1,row2]).set_index( "player.name").T.drop("player.team.name")
+# Will remove str rows with loop
+def remove_str_rows(table):
+    pass
 
-compared.plot(kind="bar")
-plt.xticks(rotation=0)
-plt.ylabel("Stats")
-plt.title("Compared stats")
-plt.tight_layout()
-plt.show()
+# Will generate two player comparison graph
+def graph_comparison(table, pln1, pln2, cols_type):
+    pass
