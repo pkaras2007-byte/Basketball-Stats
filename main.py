@@ -33,11 +33,13 @@ def compare_player(table, pln1, pln2, cols_type):
     else:
         print("A player name does not exist in the data")
 
-top10 =  top_n(df, "pointsScored", 10, general_cols)
+row1 = df[df["player.name"] == "FOURNIER, EVAN"][general_cols]
+row2 = df[df["player.name"] == "MONTERO, JEAN"][general_cols]
+compared = pd.concat([row1,row2]).set_index( "player.name").T.drop("player.team.name")
 
-plt.bar(top10["player.name"], top10["pointsScored"])
-plt.xticks(rotation=45)
+compared.plot(kind="bar")
+plt.xticks(rotation=0)
+plt.ylabel("Stats")
+plt.title("Compared stats")
 plt.tight_layout()
-plt.title("Top 10 avg scorings")
-plt.ylabel("Avg Points")
 plt.show()
