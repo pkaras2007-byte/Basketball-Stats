@@ -10,6 +10,15 @@ pct_cols = ["freeThrowsPercentage", "twoPointersPercentage", "threePointersPerce
 for col in pct_cols:
     df[col] = df[col].str.replace("%","").astype(float)
 
+# converts the player.name to "PANAGIOTIS KALAITZAKIS"
+names = df["player.name"]
+clean_names =[]
+for name in names:
+    parts = name.split(", ")
+    name = (parts[1] + " " + parts[0]).title()
+    clean_names.append(name)
+df["player.name"] = clean_names
+
 # saves the df locally, needs to be below df modifications
 df.to_csv("data/players_table.csv" , index=False)
 
@@ -33,7 +42,7 @@ def compare_player(table, pln1, pln2, cols_type):
     else:
         print("A player name does not exist in the data")
 
-# Remove str rows in a table
+# remove str rows in a table
 def remove_str_rows(table):
     rows_to_drop = []
     for index in table.index:
@@ -42,7 +51,7 @@ def remove_str_rows(table):
     clean_table = table.drop(rows_to_drop)
     return clean_table
 
-# Will generate two player comparison graph
+# generate two player comparison graph
 def graph_comparison(table, pln1, pln2, cols_type):
     compared = compare_player(table, pln1, pln2, cols_type)
     if compared is not None:
@@ -55,4 +64,5 @@ def graph_comparison(table, pln1, pln2, cols_type):
         plt.tight_layout()
         plt.show()
 
-graph_comparison(df, "CALE, MYLES", "TARPEY, TERRY", scoring_cols)
+graph_comparison(df, "Kendrick Nunn", "Tyler Dorsey", scoring_cols)
+#print(top_n(df, "pointsScored", 10, general_cols))
