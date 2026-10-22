@@ -44,6 +44,15 @@ def remove_str_rows(table):
 
 # Will generate two player comparison graph
 def graph_comparison(table, pln1, pln2, cols_type):
-    pass
+    compared = compare_player(table, pln1, pln2, cols_type)
+    if compared is not None:
+        graph = remove_str_rows(compared)
 
-print(remove_str_rows(compare_player(df, "CALE, MYLES", "TARPEY, TERRY", general_cols)))
+        graph.plot(kind="bar")
+        plt.xticks(rotation=45)
+        plt.ylabel("Stats")
+        plt.title(pln1 +" Compared to " +pln2)
+        plt.tight_layout()
+        plt.show()
+
+graph_comparison(df, "CALE, MYLES", "TARPEY, TERRY", scoring_cols)
