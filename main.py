@@ -33,10 +33,17 @@ def compare_player(table, pln1, pln2, cols_type):
     else:
         print("A player name does not exist in the data")
 
-# Will remove str rows with loop
+# Remove str rows in a table
 def remove_str_rows(table):
-    pass
+    rows_to_drop = []
+    for index in table.index:
+        if isinstance(table.loc[index].iloc[0], str): 
+            rows_to_drop.append(index)
+    clean_table = table.drop(rows_to_drop)
+    return clean_table
 
 # Will generate two player comparison graph
 def graph_comparison(table, pln1, pln2, cols_type):
     pass
+
+print(remove_str_rows(compare_player(df, "CALE, MYLES", "TARPEY, TERRY", general_cols)))
