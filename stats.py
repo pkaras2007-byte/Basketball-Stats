@@ -6,6 +6,11 @@ id_cols = ["player.name", "player.team.name"]
 general_cols =id_cols + ["gamesPlayed","pointsScored", "totalRebounds", "assists", "pir"]
 scoring_cols = id_cols + ["pointsScored", "twoPointersAttempted", "twoPointersPercentage", "threePointersAttempted",
                            "threePointersPercentage", "freeThrowsAttempted", "freeThrowsPercentage"]
+stat_cols = ["playerRanking", "gamesPlayed", "gamesStarted", "minutesPlayed", "pir", "pointsScored",
+            "twoPointersMade", "twoPointersAttempted", "twoPointersPercentage", "threePointersMade",
+            "threePointersAttempted", "threePointersPercentage", "freeThrowsMade", "freeThrowsAttempted",
+            "freeThrowsPercentage", "offensiveRebounds", "defensiveRebounds", "totalRebounds", "assists",
+            "steals", "turnovers", "blocks", "blocksAgainst", "foulsCommited", "foulsDrawn"]
 
 # returns best n table, based on column stat, rows with only the cols_type cols
 def top_n(table, column, n, cols_type):
