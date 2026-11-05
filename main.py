@@ -1,9 +1,4 @@
 from euroleague_api.player_stats import PlayerStats
-import pandas as pd
-import matplotlib.pyplot as plt
-
-from stats import top_n, compare_player, remove_str_rows, graph_comparison
-from stats import id_cols, general_cols, scoring_cols
 
 api = PlayerStats("E")
 df = api.get_player_stats_single_season("traditional", 2025, "RS")

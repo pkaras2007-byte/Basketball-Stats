@@ -1,0 +1,4 @@
+pandas
+euroleague-api
+matplotlib
+streamlit
