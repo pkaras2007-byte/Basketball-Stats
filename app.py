@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 
 from stats import id_cols, general_cols,scoring_cols, stat_cols
-from stats import top_n, compare_player, remove_str_rows
+from stats import top_n, compare_player, remove_str_rows, graph_comparison
 
 df = pd.read_csv("data/players_table.csv")
 st.title("Euroleague Statistics")
@@ -22,14 +22,18 @@ pln2 = st.selectbox("Παίκτης 2", names_ls)
 show_ct_selections = ["Γενικά", "Σκοράρισμα", "Όλα"]
 ct_selection = st.selectbox("Στατιστικά", show_ct_selections)
 if ct_selection == "Γενικά":
-    ct_selection = general_cols
+    selected_cols = general_cols
 elif ct_selection == "Σκοράρισμα":
-    ct_selection = scoring_cols
+    selected_cols = scoring_cols
 else:
-    ct_selection = stat_cols + ["player.name"] # We will use compare_player func that needs the player.name inside
+    selected_cols = stat_cols + ["player.name"] # We will use compare_player func that needs the player.name inside
 
 
 if pln1 == pln2:
-    st.info("Can not compare the same player")
+    st.warning("! Can not compare the same player")
 else:
-    st.dataframe (remove_str_rows (compare_player(df, pln1, pln2, ct_selection)))
+    st.dataframe (remove_str_rows (compare_player(df, pln1, pln2, selected_cols)))
+    if ct_selection != "Όλα":
+        st.pyplot(graph_comparison(df, pln1, pln2, selected_cols))
+    else:
+        st.warning("! Pick general or scoring stats for graph")

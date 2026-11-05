@@ -41,9 +41,10 @@ def graph_comparison(table, pln1, pln2, cols_type):
     if compared is not None:
         graph = remove_str_rows(compared)
 
-        graph.plot(kind="bar")
-        plt.xticks(rotation=45)
-        plt.ylabel("Stats")
-        plt.title(pln1 +" Compared to " +pln2)
+        fig, ax = plt.subplots()
+        graph.plot(kind="bar", ax=ax)
+        ax.tick_params(axis="x", rotation=45)
+        ax.set_ylabel("Stats")
+        ax.set_title(pln1 +" Compared to " +pln2)
         plt.tight_layout()
-        plt.show()
+        return fig
