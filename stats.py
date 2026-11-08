@@ -12,7 +12,7 @@ stat_cols = ["playerRanking", "gamesPlayed", "gamesStarted", "minutesPlayed", "p
             "freeThrowsPercentage", "offensiveRebounds", "defensiveRebounds", "totalRebounds", "assists",
             "steals", "turnovers", "blocks", "blocksAgainst", "foulsCommited", "foulsDrawn"]
 
-# converts the percentages to float and converts the player.name to "PANAGIOTIS KALAITZAKIS"
+# converts the percentages to float and converts the player.name to "Panagiotis Kalaitzakis"
 def clean_table(table):
 
     pct_cols = ["freeThrowsPercentage", "twoPointersPercentage", "threePointersPercentage"]
