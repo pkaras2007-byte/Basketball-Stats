@@ -1,10 +1,14 @@
 import streamlit as st
 import pandas as pd
 
-from stats import id_cols, general_cols,scoring_cols, stat_cols
+from stats import id_cols, general_cols, scoring_cols, stat_cols, seasons
 from stats import top_n, compare_player, remove_str_rows, graph_comparison
 
-df = pd.read_csv("data/players_table.csv")
+# User picks the season
+season_slction = st.selectbox("Season", seasons)
+season_csv = f"data/players_table_season{season_slction}.csv"
+
+df = pd.read_csv(season_csv)
 st.title("Euroleague Statistics")
 st.dataframe(df)
 

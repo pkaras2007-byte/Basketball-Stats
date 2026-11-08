@@ -1,10 +1,10 @@
 from euroleague_api.player_stats import PlayerStats
+from stats import seasons
 from stats import clean_table
 
 api = PlayerStats("E")
 
 # downloads, cleans and saves 3 seasons of stats
-seasons = [2023, 2024, 2025]
 for season in seasons:
     df = api.get_player_stats_single_season("traditional", season, "RS")
     df = clean_table(df)

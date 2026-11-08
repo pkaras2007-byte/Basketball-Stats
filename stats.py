@@ -1,7 +1,8 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# lists with specific column names
+# Useful lists
+seasons = [2023, 2024, 2025]
 id_cols = ["player.name", "player.team.name"]
 general_cols =id_cols + ["gamesPlayed","pointsScored", "totalRebounds", "assists", "pir"]
 scoring_cols = id_cols + ["pointsScored", "twoPointersAttempted", "twoPointersPercentage", "threePointersAttempted",
