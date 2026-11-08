@@ -12,6 +12,24 @@ stat_cols = ["playerRanking", "gamesPlayed", "gamesStarted", "minutesPlayed", "p
             "freeThrowsPercentage", "offensiveRebounds", "defensiveRebounds", "totalRebounds", "assists",
             "steals", "turnovers", "blocks", "blocksAgainst", "foulsCommited", "foulsDrawn"]
 
+# converts the percentages to float and converts the player.name to "PANAGIOTIS KALAITZAKIS"
+def clean_table(table):
+
+    pct_cols = ["freeThrowsPercentage", "twoPointersPercentage", "threePointersPercentage"]
+    for col in pct_cols:
+        table[col] = table[col].str.replace("%","").astype(float)
+
+    names = table["player.name"]
+    clean_names =[]
+    for name in names:
+        parts = name.split(", ")
+        name = (parts[1] + " " + parts[0]).title()
+        clean_names.append(name)
+    table["player.name"] = clean_names
+
+    return table
+
+
 # returns best n table, based on column stat, rows with only the cols_type cols
 def top_n(table, column, n, cols_type):
     return table.sort_values(column, ascending=False).head(n)[cols_type]
