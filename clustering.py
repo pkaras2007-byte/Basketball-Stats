@@ -10,12 +10,22 @@ df = df[ df["minutesPlayed"] >= 14 ].set_index("player.name")
 per40 = df[role_cols].div(df["minutesPlayed"], axis=0) * 40
 
 z = (per40 - per40.mean()) / per40.std() # z = (x-μ)/σ
-
 centers = z.sample(n=4, random_state=42)
-c = centers.iloc[0]
 
-d = (((z-c)**2 ).sum(axis=1) )**0.5
+iterations = 0
+old_labels = None
+while True:
+    distances = pd.DataFrame(index=z.index)
+    for i in range(4):
+        c = centers.iloc[i]
+        distances[i] = (((z-c)**2 ).sum(axis=1) )**0.5
 
-print(len(d))
-print(d.loc[centers.index[0]])
-print(centers)
+    labels = distances.idxmin(axis= 1)
+    iterations += 1
+    if labels.equals(old_labels) or iterations==100:
+        break
+    centers = z.groupby(labels).mean()
+    old_labels = labels
+    
+print(iterations)
+print(labels.value_counts())
