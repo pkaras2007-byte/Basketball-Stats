@@ -13,6 +13,10 @@ stat_cols = ["playerRanking", "gamesPlayed", "gamesStarted", "minutesPlayed", "p
             "freeThrowsPercentage", "offensiveRebounds", "defensiveRebounds", "totalRebounds", "assists",
             "steals", "turnovers", "blocks", "blocksAgainst", "foulsCommited", "foulsDrawn"]
 
+role_cols = ["twoPointersAttempted", "threePointersAttempted", "freeThrowsAttempted",
+            "offensiveRebounds", "defensiveRebounds", "assists", "steals", "turnovers", "blocks",
+            "blocksAgainst", "foulsCommited",] # Keep only stats that show role not quality
+
 # converts the percentages to float and converts the player.name to "Panagiotis Kalaitzakis"
 def clean_table(table):
 
