@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 from stats import role_cols
 
@@ -31,5 +32,16 @@ def kmeans(z, k, seed):
     inertia = (distances.min(axis=1) ** 2).sum()    
     return labels, centers, inertia
 
-labels, centers, inertia = kmeans(z, 1, 42)
-print(labels.value_counts(), inertia)
+inertias =[]
+for k in range(1, 9):
+    inertia_min = float("inf")
+    for seed in range(10):
+        labels, centers, inertia = kmeans(z, k, seed)
+        if inertia < inertia_min: inertia_min = inertia
+    inertias.append(inertia_min)
+
+plt.plot(range(1, 9), inertias, marker="o")
+plt.title("Elbow method")
+plt.xlabel("k (number of clusters)")
+plt.ylabel("Inertia")
+plt.show()
