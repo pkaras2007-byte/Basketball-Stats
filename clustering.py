@@ -32,16 +32,28 @@ def kmeans(z, k, seed):
     inertia = (distances.min(axis=1) ** 2).sum()    
     return labels, centers, inertia
 
-inertias =[]
-for k in range(1, 9):
-    inertia_min = float("inf")
-    for seed in range(10):
+
+def best_kmeans(z, k, seeds):
+    best_inertia = float("inf")
+    for seed in seeds:
         labels, centers, inertia = kmeans(z, k, seed)
-        if inertia < inertia_min: inertia_min = inertia
-    inertias.append(inertia_min)
+        if inertia < best_inertia:
+            best_inertia = inertia
+            best_labels = labels
+            best_centers = centers
+    return best_labels, best_centers, best_inertia
+
+inertias = []
+for k in range(1, 9):
+    _, _, inertia = best_kmeans(z, k, range(10)) # Keep only inertia val that is needed
+    inertias.append(inertia)
 
 plt.plot(range(1, 9), inertias, marker="o")
 plt.title("Elbow method")
 plt.xlabel("k (number of clusters)")
 plt.ylabel("Inertia")
 plt.show()
+
+labels4, centers4, inertia4 = best_kmeans(z, 4, range(10))
+print(inertia4)
+print(labels4.value_counts())
