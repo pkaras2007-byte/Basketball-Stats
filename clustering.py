@@ -54,6 +54,22 @@ plt.xlabel("k (number of clusters)")
 plt.ylabel("Inertia")
 plt.show()
 
+
+
+# chose k=3: elbow at k=3, and the 4th cluster changes with the seed without a clear basketball role
+labels3, centers3, inertia3 = best_kmeans(z, 3, range(10))
+print(per40.groupby(labels3).mean().T.round(2))
+print(labels3.value_counts())
+print(z.groupby(labels3).mean().T.round(2))
+for i in range(3):
+    print(labels3[labels3 == i].index[:8])
+
+# k=3 vs k=4 comparison (evidence for choosing k=3)
 labels4, centers4, inertia4 = best_kmeans(z, 4, range(10))
-print(inertia4)
-print(labels4.value_counts())
+print(pd.crosstab(labels3, labels4))
+print(z.groupby(labels4).mean().T.round(2))
+for i in range(4):
+    print(labels4[labels4 == i].index[:8])
+
+labels42, _, _ = kmeans(z, 4, 42)
+print(pd.crosstab(labels42, labels4))
