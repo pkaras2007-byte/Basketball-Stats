@@ -73,3 +73,5 @@ def graph_comparison(table, pln1, pln2, cols_type):
         ax.set_title(pln1 +" Compared to " +pln2)
         plt.tight_layout()
         return fig
+
+#test
