@@ -43,3 +43,28 @@ else:
         st.pyplot(graph_comparison(df, pln1, pln2, selected_cols))
     else:
         st.warning("! Pick general or scoring stats for graph")
+
+# Similar players (ML: K-means roles + nearest neighbours)
+from clustering import prepare_data, best_kmeans, similar_players
+from clustering import role_names
+
+# Runs only the first time. On every other click Streamlit reuses the saved result
+@st.cache_data
+def load_roles():
+    per40, z = prepare_data("data/players_table_season2025.csv")
+    labels3, _, _ = best_kmeans(z, 3, range(10))
+    return per40, z, labels3
+
+st.header("Similar players (2025-26)")
+st.caption("Players with at least 14 minutes per game. Stats are per 40 minutes.")
+per40, z, labels3 = load_roles()
+
+player = st.selectbox("Player", sorted(z.index))
+n_similar = st.slider("How many similar players", 1, 10, 5)
+st.write(f"Role: **{role_names[labels3.loc[player]]}**")
+
+near = similar_players(z, player, n_similar)
+result = per40.loc[[player] + near.index.tolist()].round(1)
+result.insert(0, "role", labels3.loc[result.index].map(role_names))
+result.insert(0, "distance", [0.0] + near.round(2).tolist())
+st.dataframe(result)
