@@ -62,11 +62,11 @@ if __name__ == "__main__":
         _, _, inertia = best_kmeans(z, k, range(10)) # Keep only inertia val that is needed
         inertias.append(inertia)
 
-    #plt.plot(range(1, 9), inertias, marker="o")
-    #plt.title("Elbow method")
-    #plt.xlabel("k (number of clusters)")
-    #plt.ylabel("Inertia")
-    #plt.show()
+    plt.plot(range(1, 9), inertias, marker="o")
+    plt.title("Elbow method")
+    plt.xlabel("k (number of clusters)")
+    plt.ylabel("Inertia")
+    plt.savefig("images/elbow.png", dpi=150, bbox_inches="tight")
 
 
 
