@@ -44,6 +44,9 @@ py main.py
 - With k = 4 the extra cluster has no clear basketball role and changes with the seed (checked with `pd.crosstab` between two k = 4 solutions), while the other three clusters stay the same.
 - Chosen: **k = 3**.
 
+### Validation
+The from-scratch K-means was checked against scikit-learn's `KMeans` (in Google Colab, because scikit-learn does not run on my machine): same inertia (1244.2) and identical clusters (adjusted Rand index = 1.0).
+
 ### Results: three roles
 Mean stats per 40 minutes in each cluster:
 
@@ -78,6 +81,5 @@ Mean stats per 40 minutes in each cluster:
 - All 11 stats have equal weight, and K-means assumes roughly round clusters of similar size.
 
 ### Next steps
-- Check the implementation against scikit-learn and compare k with the silhouette score.
 - Use all seasons together (one row per player-season) to see how a player's role changes.
 - Predict next season's PIR (Experiment 2).
